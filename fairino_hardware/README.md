@@ -1,5 +1,18 @@
 # Fairino hardware: acknowledged ServoJ progress
 
+Version 0.0.11 uses TCP/XML-RPC for ServoJ, ServoMoveStart and ServoMoveEnd.
+The pinned SDK 2.3.8 retains one ServoJ connection across commands and goals.
+The server can close it; the next command then opens a new connection. There is
+no client-side 30-command limit. Start, end and other RPCs keep their existing
+per-call connections. See [TCP reuse](docs/tcp-reuse.md) for deadlines and tests.
+
+Freshness uses advancing validated controller time, including when the CNDE wire
+counter stays zero. The existing 100 ms freshness and stop/progress guards remain.
+The previous UDP experiment is retained but is not selected by the driver.
+Its unverified reply still returns `-10001`; see [UDP history](docs/udp-migration.md).
+Work continues in the main workspace on `feature/fairino-servoj-tcp`; source,
+staged build, installed binaries and running driver are separate states.
+
 Version 0.0.7 adds optional `servo_progress` GPIO handles for the first-party
 `mf_manipulator_controllers/ProgressController`. Deploy the controller, hardware,
 `mf_manipulator_msgs`, FR5 description and controller settings together.

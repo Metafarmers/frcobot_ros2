@@ -25,15 +25,15 @@
 #define JNT_ERROR_THREASHOLD 0.2
 
 /*8081端口状态反馈结构体宏定义*/
-#define REG_VAR_NB_MAX_NUM 20	/** 数值型变量个数 */
-#define REG_VAR_STR_MAX_NUM 10	/** 字符型变量个数 */
+#define REG_VAR_NB_MAX_NUM 20   /** 数值型变量个数 */
+#define REG_VAR_STR_MAX_NUM 10  /** 字符型变量个数 */
 #define MAXSLAVES 8
 #define MAXAUXJNTS 4
 #define MAXSYSJNTS 6
 #define TM_SYS_VAR_NUM 20
-#define MAXPIOIN	1
-#define MAXADCIN 	2
-#define MAXAUXADCIN	1
+#define MAXPIOIN        1
+#define MAXADCIN        2
+#define MAXAUXADCIN     1
 #define _CTRL_STATE_SIZE sizeof(_CTRL_STATE)
 /******************************/
 

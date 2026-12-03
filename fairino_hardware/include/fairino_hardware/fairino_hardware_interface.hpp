@@ -31,7 +31,8 @@
 namespace fairino_hardware
 {
 
-class FairinoHardwareInterface: public hardware_interface::SystemInterface{
+class FairinoHardwareInterface : public hardware_interface::SystemInterface
+{
 public:
   friend class FairinoHardwareInterfaceTest;
   RCLCPP_SHARED_PTR_DEFINITIONS(FairinoHardwareInterface)
@@ -39,20 +40,23 @@ public:
   ~FairinoHardwareInterface() override;
 
   FAIRINO_HARDWARE_PUBLIC
-  hardware_interface::CallbackReturn on_init(const hardware_interface::HardwareInfo& info) override;
+  hardware_interface::CallbackReturn on_init(
+    const hardware_interface::HardwareInfo & info) override;
 
   FAIRINO_HARDWARE_PUBLIC
-  hardware_interface::CallbackReturn on_activate(const rclcpp_lifecycle::State& previous_state) override;
-  
+  hardware_interface::CallbackReturn on_activate(const rclcpp_lifecycle::State & previous_state)
+  override;
+
   FAIRINO_HARDWARE_PUBLIC
-  hardware_interface::CallbackReturn on_deactivate(const rclcpp_lifecycle::State& previous_state) override;
-  
+  hardware_interface::CallbackReturn on_deactivate(const rclcpp_lifecycle::State & previous_state)
+  override;
+
   FAIRINO_HARDWARE_PUBLIC
   std::vector<hardware_interface::StateInterface> export_state_interfaces() override;
-  
+
   FAIRINO_HARDWARE_PUBLIC
   std::vector<hardware_interface::CommandInterface> export_command_interfaces() override;
-  
+
   // hardware_interface::return_type prepare_command_mode_switch(
   //   const std::vector<std::string> & start_interfaces,
   //   const std::vector<std::string> & stop_interfaces) override;
@@ -61,11 +65,15 @@ public:
   //   const std::vector<std::string>& stop_interfaces) override;
 
   FAIRINO_HARDWARE_PUBLIC
-  hardware_interface::return_type read(const rclcpp::Time & time, const rclcpp::Duration & period) override;
-  
+  hardware_interface::return_type read(
+    const rclcpp::Time & time,
+    const rclcpp::Duration & period) override;
+
   FAIRINO_HARDWARE_PUBLIC
-  hardware_interface::return_type write(const rclcpp::Time & time, const rclcpp::Duration & period) override;
-  
+  hardware_interface::return_type write(
+    const rclcpp::Time & time,
+    const rclcpp::Duration & period) override;
+
 private:
   double _jnt_position_command[6];
   double _jnt_velocity_command[6];
@@ -77,6 +85,7 @@ private:
   std::string _controller_ip = CONTROLLER_IP_ADDRESS;
   std::unique_ptr<FRRobot> _ptr_robot;
   int _servo_error_count = 0;
+  static constexpr int kServoTransport = 0;  // XML-RPC; SDK reuses the ServoJ connection.
   double servo_command_period_sec_ = 0.02;  // 50 Hz contract; never infer 125 Hz.
   std::array<double, 6> last_servo_target_{};
   bool last_servo_target_valid_ = false;
@@ -89,8 +98,9 @@ private:
   bool trace_successful_target_observed_ = false;
   double trace_reported_period_sec_ = 0.0;
   void startFlightRecorder();
-  void recordTrace(TraceKind kind, TraceRpc rpc = TraceRpc::NONE, int rc = 0,
-                   int64_t rpc_begin_mono_ns = 0, uint64_t reasons = TRIGGER_NONE);
+  void recordTrace(
+    TraceKind kind, TraceRpc rpc = TraceRpc::NONE, int rc = 0,
+    int64_t rpc_begin_mono_ns = 0, uint64_t reasons = TRIGGER_NONE);
   bool rt_valid_ = false;
   bool rt_available_for_write_ = false;
   bool rt_frame_seen_ = false;
@@ -121,9 +131,10 @@ private:
   bool flush_inhibit_ = false;
   double cancel_command_at_flush_[6]{};
   enum RpcIndex : size_t { STATE_RPC, SERVO_RPC, STOP_RPC, END_RPC, CLEAR_RPC,
-                          QUEUE_RPC, START_RPC, DRAG_RPC, RESET_RPC, RPC_COUNT };
+    QUEUE_RPC, START_RPC, DRAG_RPC, RESET_RPC, RPC_COUNT };
   void recordRpcBegin(RpcIndex index, std::chrono::steady_clock::time_point start);
-  struct RpcSample {
+  struct RpcSample
+  {
     int rc = 0;
     double duration_ms = 0.0;
     uint64_t calls = 0;
@@ -132,7 +143,8 @@ private:
     int64_t last_error_at_ns = 0;
     uint64_t errors = 0;
   };
-  struct SdkStateSnapshot {
+  struct SdkStateSnapshot
+  {
     std::array<double, 6> joint_position_deg{};
     std::array<double, 6> joint_velocity_deg_sec{};
     int64_t observed_at_ns = 0;  // Local SDK getter completion, not socket receive time.
@@ -151,7 +163,8 @@ private:
     int servo_command_count = 0;
     bool observed = false;
   };
-  struct DiagnosticSnapshot {
+  struct DiagnosticSnapshot
+  {
     std::array<RpcSample, RPC_COUNT> rpc{};
     SdkStateSnapshot sdk;
     std::array<double, 6> command_rad{};
@@ -210,25 +223,28 @@ private:
   void createDiagnosticInterfaces();
   void publishDiagnostics();
   void retainFaultSnapshot();
-  void logPendingFaults(const DiagnosticSnapshot& latest, double snapshot_age_sec);
-  void logFaultSnapshot(const char* event, const DiagnosticSnapshot& snapshot,
-                        const std::string& goal_id = {}, int64_t goal_accepted_ros_ns = 0);
-  void logTrajectoryAborts(const action_msgs::msg::GoalStatusArray& statuses);
-  void requestStopAndFlush(std_srvs::srv::Trigger::Response& response, bool resume_after_stop);
+  void logPendingFaults(const DiagnosticSnapshot & latest, double snapshot_age_sec);
+  void logFaultSnapshot(
+    const char * event, const DiagnosticSnapshot & snapshot,
+    const std::string & goal_id = {}, int64_t goal_accepted_ros_ns = 0);
+  void logTrajectoryAborts(const action_msgs::msg::GoalStatusArray & statuses);
+  void requestStopAndFlush(std_srvs::srv::Trigger::Response & response, bool resume_after_stop);
   bool processFlush();  // true: this write boundary must send no ServoJ
   void finishFlush(FlushResult result);
   // The write thread is the sole owner of admission and SDK mutation. The ROS
   // thread only exchanges bounded POD requests/snapshots through a try-lock.
   using StreamState = mf_manipulator_msgs::msg::ServoStreamState;
   using StreamControl = mf_manipulator_msgs::srv::ControlServoStream;
-  struct StreamRequest {
+  struct StreamRequest
+  {
     uint8_t command = 0;
     std::array<char, 65> owner{};
     uint64_t binding = 0, generation = 0, id = 0;
     std::array<double, 6> hold{};
     int64_t deadline_ns = 0;
   } stream_pending_, stream_last_request_;
-  struct StreamSnapshot {
+  struct StreamSnapshot
+  {
     std::array<char, 65> owner{};
     uint64_t binding = 0, generation = 1, completed_id = 0, revision = 0;
     uint8_t phase = StreamState::IDLE, reason = StreamState::NONE, recoveries = 0;
@@ -257,8 +273,8 @@ private:
   unsigned stream_rearm_step_ = 0;
   StreamRequest stream_rearm_request_;
   void createStreamInterfaces();
-  void handleStreamControl(const StreamControl::Request&, StreamControl::Response&);
-  StreamState streamMessage(const StreamSnapshot&) const;
+  void handleStreamControl(const StreamControl::Request &, StreamControl::Response &);
+  StreamState streamMessage(const StreamSnapshot &) const;
   void publishStreamState();
   void commitStreamState();
   void consumeStreamRequest();
@@ -278,10 +294,10 @@ private:
   bool initializeProgress();
   bool progressActive() const;
   void updateProgress();
-  bool admitProgressTarget(const double *target);
+  bool admitProgressTarget(const double * target);
   void acknowledgeProgress(double duration);
-  bool streamAtHold(const std::array<double, 6>& hold) const;
-  void finishStreamRequest(const StreamRequest&, int code);
+  bool streamAtHold(const std::array<double, 6> & hold) const;
+  void finishStreamRequest(const StreamRequest &, int code);
   rclcpp::Service<StreamControl>::SharedPtr stream_srv_;
   rclcpp::Publisher<StreamState>::SharedPtr stream_pub_;
   rclcpp::TimerBase::SharedPtr stream_timer_;

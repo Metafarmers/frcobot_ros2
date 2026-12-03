@@ -391,7 +391,7 @@ public:
     field(out, "post_until_mono_ns", info.post_until_mono_ns);
     field(out, "pre_window_ns", options.pre_window_ns);
     out << ",\"trigger_reasons\":"; reasons(out, episode_reasons);
-    out << ",\"sdk_abi\":\"installed_ROBOT_STATE_PKG\",\"raw_sdk_size\":"
+    out << ",\"sdk_abi\":\"2.3.8-mf-tcp-1_ROBOT_STATE_PKG\",\"raw_sdk_size\":"
         << sizeof(ROBOT_STATE_PKG) << "}\n";
   }
 

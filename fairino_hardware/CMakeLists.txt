@@ -29,17 +29,8 @@ set(SRC_DIR EXP_SRC_DIR)
 file(GLOB SRC_DIR ./src/command_server.cpp ./src/command_server_node.cpp)
 file(GLOB EXP_SRC_DIR ./examples/src/*.cpp)
 
-#compile
-# 소스 트리에 RELATIVE 심볼릭 링크 생성 (build 시 target_link_libraries 가
-# libfairino.so 를 찾도록). 절대 경로는 commit 시 다른 머신에서 broken 됨.
-file(CREATE_LINK
-  "libfairino.so.2.3.2"
-  "${CMAKE_CURRENT_SOURCE_DIR}/libfairino/lib/libfairino.so.2"
-  SYMBOLIC)
-file(CREATE_LINK
-  "libfairino.so.2"
-  "${CMAKE_CURRENT_SOURCE_DIR}/libfairino/lib/libfairino.so"
-  SYMBOLIC)
+# Build the pinned SDK source; do not mix it with an installed 2.3.2 ABI.
+add_subdirectory(libfairino)
 
 add_executable(ros2_cmd_server ${SRC_DIR})
 add_executable(srv_test_client ${EXP_SRC_DIR})
@@ -67,13 +58,13 @@ $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
 $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/>
 $<INSTALL_INTERFACE:include/fairino_hardware>
 )
-target_link_libraries(ros2_cmd_server ${CMAKE_CURRENT_SOURCE_DIR}/libfairino/lib/libfairino.so)
-target_link_libraries(fairino_hardware ${CMAKE_CURRENT_SOURCE_DIR}/libfairino/lib/libfairino.so)
+target_link_libraries(ros2_cmd_server PRIVATE fairino_sdk)
+target_link_libraries(fairino_hardware PRIVATE fairino_sdk)
 
 #add dependencies
-ament_target_dependencies(ros2_cmd_server rclcpp fairino_msgs)
+ament_target_dependencies(ros2_cmd_server PUBLIC rclcpp fairino_msgs)
 ament_target_dependencies(srv_test_client rclcpp fairino_msgs)
-ament_target_dependencies(fairino_hardware
+ament_target_dependencies(fairino_hardware PUBLIC
   hardware_interface
   pluginlib
   rclcpp
@@ -116,20 +107,6 @@ install(TARGETS fairino_hardware
   LIBRARY DESTINATION lib/${PROJECT_NAME}
 )
 
-# install fairino SDK shared lib + relative symlinks (DESTDIR 경유).
-# install(DIRECTORY) + FILES_MATCHING 은 일부 CMake 버전에서 symlink 누락
-# (특히 repo 에 broken 절대 경로 symlink 가 commit 돼 있던 경우) → 명시적으로
-# install(FILES) + install(CODE) 로 relative symlink 생성.
-install(FILES libfairino/lib/libfairino.so.2.3.2 DESTINATION lib)
-install(CODE "
-  set(_dest \"\$ENV{DESTDIR}\${CMAKE_INSTALL_PREFIX}/lib\")
-  execute_process(COMMAND \${CMAKE_COMMAND} -E create_symlink
-    libfairino.so.2.3.2 \${_dest}/libfairino.so.2)
-  execute_process(COMMAND \${CMAKE_COMMAND} -E create_symlink
-    libfairino.so.2 \${_dest}/libfairino.so)
-")
-
-
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
   find_package(ament_cmake_gmock REQUIRED)
@@ -169,6 +146,14 @@ if(BUILD_TESTING)
   # comment the line when this package is in a git repo and when
   # a copyright and license is added to all source files
   set(ament_cmake_cpplint_FOUND TRUE)
+  # Vendored SDK follows upstream formatting (including legacy encodings/macros).
+  file(GLOB_RECURSE _sdk_format_excludes
+    "${CMAKE_CURRENT_SOURCE_DIR}/libfairino/src/*.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/libfairino/src/*.c"
+    "${CMAKE_CURRENT_SOURCE_DIR}/libfairino/src/*.h"
+    "${CMAKE_CURRENT_SOURCE_DIR}/libfairino/src/*.hpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/libfairino/include/*.h")
+  set(ament_cmake_uncrustify_ADDITIONAL_EXCLUDE ${_sdk_format_excludes})
   ament_lint_auto_find_test_dependencies()
 endif()
 
