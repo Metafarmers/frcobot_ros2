@@ -1,0 +1,7 @@
+[
+  {
+    "mode": "drop",
+    "passed": false,
+    "error": "[{'method': 'start', 'index': -1, 'rc': 0, 'ms': 0.048254}, {'method': 'servo', 'index': 0, 'rc': 0, 'ms': 0.017648}, {'method': 'servo', 'index': 1, 'rc': 0, 'ms': 0.036817}, {'method': 'servo', 'index': 2, 'rc': 0, 'ms': 0.041143}, {'method': 'end', 'index': -1, 'rc': 0, 'ms': 0.037248}]"
+  }
+]

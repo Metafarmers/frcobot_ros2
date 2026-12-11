@@ -19,6 +19,9 @@ find_package(rclcpp_lifecycle REQUIRED)
 find_package(fairino_msgs REQUIRED)
 find_package(std_srvs REQUIRED)
 find_package(diagnostic_msgs REQUIRED)
+find_package(action_msgs REQUIRED)
+find_package(mf_manipulator_msgs REQUIRED)
+find_package(Threads REQUIRED)
 
 
 #set variable
@@ -26,17 +29,8 @@ set(SRC_DIR EXP_SRC_DIR)
 file(GLOB SRC_DIR ./src/command_server.cpp ./src/command_server_node.cpp)
 file(GLOB EXP_SRC_DIR ./examples/src/*.cpp)
 
-#compile
-# 소스 트리에 RELATIVE 심볼릭 링크 생성 (build 시 target_link_libraries 가
-# libfairino.so 를 찾도록). 절대 경로는 commit 시 다른 머신에서 broken 됨.
-file(CREATE_LINK
-  "libfairino.so.2.3.2"
-  "${CMAKE_CURRENT_SOURCE_DIR}/libfairino/lib/libfairino.so.2"
-  SYMBOLIC)
-file(CREATE_LINK
-  "libfairino.so.2"
-  "${CMAKE_CURRENT_SOURCE_DIR}/libfairino/lib/libfairino.so"
-  SYMBOLIC)
+# Build the pinned SDK source; do not mix it with an installed 2.3.2 ABI.
+add_subdirectory(libfairino)
 
 add_executable(ros2_cmd_server ${SRC_DIR})
 add_executable(srv_test_client ${EXP_SRC_DIR})
@@ -44,6 +38,9 @@ add_library(
   fairino_hardware
   SHARED
   ./src/fairino_hardware_interface.cpp
+  ./src/flight_recorder.cpp
+  ./src/servo_stream_guard.cpp
+  ./src/servo_progress.cpp
 )
 
 #target_compile_definitions(ros2_cmd_server PRIVATE CHN_VERSION)
@@ -61,13 +58,13 @@ $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
 $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/>
 $<INSTALL_INTERFACE:include/fairino_hardware>
 )
-target_link_libraries(ros2_cmd_server ${CMAKE_CURRENT_SOURCE_DIR}/libfairino/lib/libfairino.so)
-target_link_libraries(fairino_hardware ${CMAKE_CURRENT_SOURCE_DIR}/libfairino/lib/libfairino.so)
+target_link_libraries(ros2_cmd_server PRIVATE fairino_sdk)
+target_link_libraries(fairino_hardware PRIVATE fairino_sdk)
 
 #add dependencies
-ament_target_dependencies(ros2_cmd_server rclcpp fairino_msgs)
+ament_target_dependencies(ros2_cmd_server PUBLIC rclcpp fairino_msgs)
 ament_target_dependencies(srv_test_client rclcpp fairino_msgs)
-ament_target_dependencies(fairino_hardware
+ament_target_dependencies(fairino_hardware PUBLIC
   hardware_interface
   pluginlib
   rclcpp
@@ -75,6 +72,8 @@ ament_target_dependencies(fairino_hardware
   rclcpp_lifecycle
   std_srvs
   diagnostic_msgs
+  action_msgs
+  mf_manipulator_msgs
 )
 
 
@@ -108,29 +107,20 @@ install(TARGETS fairino_hardware
   LIBRARY DESTINATION lib/${PROJECT_NAME}
 )
 
-# install fairino SDK shared lib + relative symlinks (DESTDIR 경유).
-# install(DIRECTORY) + FILES_MATCHING 은 일부 CMake 버전에서 symlink 누락
-# (특히 repo 에 broken 절대 경로 symlink 가 commit 돼 있던 경우) → 명시적으로
-# install(FILES) + install(CODE) 로 relative symlink 생성.
-install(FILES libfairino/lib/libfairino.so.2.3.2 DESTINATION lib)
-install(CODE "
-  set(_dest \"\$ENV{DESTDIR}\${CMAKE_INSTALL_PREFIX}/lib\")
-  execute_process(COMMAND \${CMAKE_COMMAND} -E create_symlink
-    libfairino.so.2.3.2 \${_dest}/libfairino.so.2)
-  execute_process(COMMAND \${CMAKE_COMMAND} -E create_symlink
-    libfairino.so.2 \${_dest}/libfairino.so)
-")
-
-
 if(BUILD_TESTING)
   find_package(ament_lint_auto REQUIRED)
   find_package(ament_cmake_gmock REQUIRED)
+  find_package(rcutils REQUIRED)
+  find_package(mf_manipulator_controllers REQUIRED)
   find_package(hardware_interface REQUIRED)
   # Compile the real write() path against test-only SDK symbols. Deliberately
   # omit fairino_hardware/libfairino linkage so tests cannot connect to a robot.
   ament_add_gmock(test_write_hold
     test/test_write_hold.cpp
     src/fairino_hardware_interface.cpp
+    src/flight_recorder.cpp
+    src/servo_stream_guard.cpp
+    src/servo_progress.cpp
   )
   target_include_directories(test_write_hold PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/include
@@ -138,7 +128,17 @@ if(BUILD_TESTING)
   )
   ament_target_dependencies(test_write_hold
     hardware_interface pluginlib rclcpp rclcpp_lifecycle std_srvs diagnostic_msgs
+    action_msgs mf_manipulator_msgs rcutils mf_manipulator_controllers
   )
+  ament_add_gmock(test_flight_recorder
+    test/test_flight_recorder.cpp
+    src/flight_recorder.cpp
+  )
+  target_include_directories(test_flight_recorder PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}/include
+    ${CMAKE_CURRENT_SOURCE_DIR}
+  )
+  target_link_libraries(test_flight_recorder Threads::Threads)
   # the following line skips the linter which checks for copyrights
   # comment the line when a copyright and license is added to all source files
   set(ament_cmake_copyright_FOUND TRUE)
@@ -146,11 +146,19 @@ if(BUILD_TESTING)
   # comment the line when this package is in a git repo and when
   # a copyright and license is added to all source files
   set(ament_cmake_cpplint_FOUND TRUE)
+  # Vendored SDK follows upstream formatting (including legacy encodings/macros).
+  file(GLOB_RECURSE _sdk_format_excludes
+    "${CMAKE_CURRENT_SOURCE_DIR}/libfairino/src/*.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/libfairino/src/*.c"
+    "${CMAKE_CURRENT_SOURCE_DIR}/libfairino/src/*.h"
+    "${CMAKE_CURRENT_SOURCE_DIR}/libfairino/src/*.hpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/libfairino/include/*.h")
+  set(ament_cmake_uncrustify_ADDITIONAL_EXCLUDE ${_sdk_format_excludes})
   ament_lint_auto_find_test_dependencies()
 endif()
 
 #export
 ament_export_targets(fairino_hardware HAS_LIBRARY_TARGET)
-ament_export_dependencies(ament_cmake rclcpp hardware_interface pluginlib rclcpp_lifecycle)
+ament_export_dependencies(ament_cmake rclcpp hardware_interface pluginlib rclcpp_lifecycle action_msgs mf_manipulator_msgs)
 
 ament_package()

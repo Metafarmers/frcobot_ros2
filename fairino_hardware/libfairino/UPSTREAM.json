@@ -1,0 +1,307 @@
+{
+  "repository": "https://github.com/FAIR-INNOVATION/fairino-cpp-sdk",
+  "tag": "v2.3.8-robot3.9.8",
+  "commit": "307b7cc64425a78a5e43c1f935fac2d21b86d772",
+  "archive_sha256": "91e7029262532e198fe395e58b3331b17f0b2906b4169bc29239f59eda074587",
+  "files": [
+    {
+      "path": "libfairino/src/include/Base/Utility.h",
+      "destination": "src/include/Base/Utility.h",
+      "sha256": "fbac85f7c533bf86fd1b8a8303f9c1d909fb03451545790dc7a3cd2bc092f997"
+    },
+    {
+      "path": "libfairino/src/include/Base/base64.h",
+      "destination": "src/include/Base/base64.h",
+      "sha256": "5a9e531b3f052172ea6677aad75c1749eb0003ac7e91672ec5bcf79406005fc5"
+    },
+    {
+      "path": "libfairino/src/include/Base/md5.hpp",
+      "destination": "src/include/Base/md5.hpp",
+      "sha256": "d2f7640d82dae2602a7f2c09181241a9d17cc45d1ca4304dba109acd11bce0eb"
+    },
+    {
+      "path": "libfairino/src/include/CNDE/CNDEFrameHandle.h",
+      "destination": "src/include/CNDE/CNDEFrameHandle.h",
+      "sha256": "016a97eab87bdb277297a8c1dbbd34c9b6d0ec1f363a22fe22782fcd9daead5e"
+    },
+    {
+      "path": "libfairino/src/include/CNDE/FRCNDEClient.h",
+      "destination": "src/include/CNDE/FRCNDEClient.h",
+      "sha256": "2f688ed283649e1d4c6f3f393f3a992de3038304da43dc544d1579dddb255120"
+    },
+    {
+      "path": "libfairino/src/include/ComClient/FRTcpClient.h",
+      "destination": "src/include/ComClient/FRTcpClient.h",
+      "sha256": "bc9041fe85434f936eba783ccac333fff86e68cd2ad89311d3a8b03a14af83b9"
+    },
+    {
+      "path": "libfairino/src/include/ComClient/FRUdpClient.h",
+      "destination": "src/include/ComClient/FRUdpClient.h",
+      "sha256": "d3f8d4303420d230a82a663eb80af769f6f28131fc199b84bca16bee639b3324"
+    },
+    {
+      "path": "libfairino/src/include/ComClient/FrameHandle.h",
+      "destination": "src/include/ComClient/FrameHandle.h",
+      "sha256": "c1154df9d683246db899c50185bf5780279e4d45a27416866ab4273aaf004b2c"
+    },
+    {
+      "path": "libfairino/src/include/ComClient/network.h",
+      "destination": "src/include/ComClient/network.h",
+      "sha256": "cd9eb63697e614fd7e5b7ba04ad576030d32cb05223ea6c85115f4c17f6e1858"
+    },
+    {
+      "path": "libfairino/src/include/Log/elog.h",
+      "destination": "src/include/Log/elog.h",
+      "sha256": "bcc2620a26046d29983eef144fe312e017eef65297878c68884dd73270bbac4c"
+    },
+    {
+      "path": "libfairino/src/include/Log/elog_cfg.h",
+      "destination": "src/include/Log/elog_cfg.h",
+      "sha256": "1670529e79b6d047deeef55ce412c51fa3e8f0f2ed790d530a5ef98053637df7"
+    },
+    {
+      "path": "libfairino/src/include/Log/elog_file.h",
+      "destination": "src/include/Log/elog_file.h",
+      "sha256": "622c93c0c66efe2bed808bc408140b673937ba78aadb4451910b752dce9f8818"
+    },
+    {
+      "path": "libfairino/src/include/Log/elog_file_cfg.h",
+      "destination": "src/include/Log/elog_file_cfg.h",
+      "sha256": "550580c5b0bcd3e227ce29c6a6210ffaf6828f7913aa64b218561fb83d4a92a8"
+    },
+    {
+      "path": "libfairino/src/include/Log/logger.h",
+      "destination": "src/include/Log/logger.h",
+      "sha256": "87cdeccd5967c932bf3a3fa5d13ff995974e381e9ee4584bd2173c6463704d79"
+    },
+    {
+      "path": "libfairino/src/include/Robot-EN/robot.h",
+      "destination": "include/robot.h",
+      "sha256": "46b5c5c0b7684f08b791ba1eb975f6ed9db8082a380470bd4463daa54502a3fb"
+    },
+    {
+      "path": "libfairino/src/include/Robot-EN/robot_error.h",
+      "destination": "include/robot_error.h",
+      "sha256": "9caafae04a24c556e0969c14abda674f7365e5ef337c10a0038d926cfdd7f2ea"
+    },
+    {
+      "path": "libfairino/src/include/Robot-EN/robot_types.h",
+      "destination": "include/robot_types.h",
+      "sha256": "664c686ae27225c8bc1914446716752a7e8a8f35174992104fea743ca8ade753"
+    },
+    {
+      "path": "libfairino/src/include/XmlRpc/XmlRpc.h",
+      "destination": "src/include/XmlRpc/XmlRpc.h",
+      "sha256": "c40189f7a5bd64a73965c874b3dfabeb04963d20e9f8913a7c7b659c262861c2"
+    },
+    {
+      "path": "libfairino/src/include/XmlRpc/XmlRpcClient.h",
+      "destination": "src/include/XmlRpc/XmlRpcClient.h",
+      "sha256": "07608b1940003d43ce45d7a02e3a3276e77d879c74b1db79e73e1c8c41ed0906"
+    },
+    {
+      "path": "libfairino/src/include/XmlRpc/XmlRpcDispatch.h",
+      "destination": "src/include/XmlRpc/XmlRpcDispatch.h",
+      "sha256": "83631a1d7ba16f8b64ab2393944262abaeb030a3bb1587c33b3a895de325b925"
+    },
+    {
+      "path": "libfairino/src/include/XmlRpc/XmlRpcException.h",
+      "destination": "src/include/XmlRpc/XmlRpcException.h",
+      "sha256": "b3a9707d0bae6f032aa3d7131f0829984daabd0cdaf364d38b12123e18f2cba6"
+    },
+    {
+      "path": "libfairino/src/include/XmlRpc/XmlRpcServer.h",
+      "destination": "src/include/XmlRpc/XmlRpcServer.h",
+      "sha256": "8340110ba2c1574b7cc5976294a325a94a6886419b7a993924a56d670127e8b2"
+    },
+    {
+      "path": "libfairino/src/include/XmlRpc/XmlRpcServerConnection.h",
+      "destination": "src/include/XmlRpc/XmlRpcServerConnection.h",
+      "sha256": "6a9c883398e6aae66222f969f40ec4c8982b3e025d0b9dd9dd3d6d9d57b4cab9"
+    },
+    {
+      "path": "libfairino/src/include/XmlRpc/XmlRpcServerMethod.h",
+      "destination": "src/include/XmlRpc/XmlRpcServerMethod.h",
+      "sha256": "cda2d985786d5f4c3bf06b2e20eb2aeccfd714cf7835f3b7f3050f37373ac7ba"
+    },
+    {
+      "path": "libfairino/src/include/XmlRpc/XmlRpcSocket.h",
+      "destination": "src/include/XmlRpc/XmlRpcSocket.h",
+      "sha256": "23202632f0f14d043bfff7045eb61b3b7aefca2663f06f547207439909c2700d"
+    },
+    {
+      "path": "libfairino/src/include/XmlRpc/XmlRpcSource.h",
+      "destination": "src/include/XmlRpc/XmlRpcSource.h",
+      "sha256": "65a825b9b104cb3975d71a9d28deb03976267c9489d1df9c2757d85da1771e2b"
+    },
+    {
+      "path": "libfairino/src/include/XmlRpc/XmlRpcUtil.h",
+      "destination": "src/include/XmlRpc/XmlRpcUtil.h",
+      "sha256": "bdf990def8bc85a54e5cc4072c15657e7e69d14544a6252893322dab14617e91"
+    },
+    {
+      "path": "libfairino/src/include/XmlRpc/XmlRpcValue.h",
+      "destination": "src/include/XmlRpc/XmlRpcValue.h",
+      "sha256": "e6fc648f3bb651e2dba1359b20a5b383c2b5e1c5932bfac44582dac9164c55ec"
+    },
+    {
+      "path": "libfairino/src/src/Base/Utility.cpp",
+      "destination": "src/src/Base/Utility.cpp",
+      "sha256": "5da5d32d647ad9c283f914f76765f3d131fe4e6caec1d1187ab4ded1b6e97c8f"
+    },
+    {
+      "path": "libfairino/src/src/CNDE/CNDEFrameHandle.cpp",
+      "destination": "src/src/CNDE/CNDEFrameHandle.cpp",
+      "sha256": "c864f9425a158327f0e5d94c2255c0ce88491146d6532f8b343ff2c138caf3f4"
+    },
+    {
+      "path": "libfairino/src/src/CNDE/FRCNDEClient.cpp",
+      "destination": "src/src/CNDE/FRCNDEClient.cpp",
+      "sha256": "c152a7c67d0069fd0c0d6cb32504727a87a7c14f532f9e5f0bdf76b60a138434"
+    },
+    {
+      "path": "libfairino/src/src/ComClient/FRTcpClient.cpp",
+      "destination": "src/src/ComClient/FRTcpClient.cpp",
+      "sha256": "024c4d41f431f93d37e6266c7e78cf225df000f5eec282c49457fe7fb85e6877"
+    },
+    {
+      "path": "libfairino/src/src/ComClient/FRUdpClient.cpp",
+      "destination": "src/src/ComClient/FRUdpClient.cpp",
+      "sha256": "4c72e2ee1097417c1e626e8146dba4b4a730a52c00b56436140f72d10f0db25f"
+    },
+    {
+      "path": "libfairino/src/src/ComClient/FrameHandle.cpp",
+      "destination": "src/src/ComClient/FrameHandle.cpp",
+      "sha256": "ece138e4e5539534f45ed6d58b28c77042d0ab7dfb7393186c43cba9dfa867b4"
+    },
+    {
+      "path": "libfairino/src/src/Log/elog.c",
+      "destination": "src/src/Log/elog.c",
+      "sha256": "6945ac6c90e8f155056f24a555f10fcfe1dd49864a561e27b8d82f1db57f2097"
+    },
+    {
+      "path": "libfairino/src/src/Log/elog_async.c",
+      "destination": "src/src/Log/elog_async.c",
+      "sha256": "6c343ae345e0012f238bfeadb11d99e81f8d473aa6b94173422cc7ee484a5af5"
+    },
+    {
+      "path": "libfairino/src/src/Log/elog_buf.c",
+      "destination": "src/src/Log/elog_buf.c",
+      "sha256": "53a3edaa6e02dd691736b20f5da9d64d26c523fbc98ff3ff8063e3deb51b82bb"
+    },
+    {
+      "path": "libfairino/src/src/Log/elog_file.c",
+      "destination": "src/src/Log/elog_file.c",
+      "sha256": "41ac2464723a63ffa841a548eeab9600dcc221028b3e9969d90b0dff98fc5e4d"
+    },
+    {
+      "path": "libfairino/src/src/Log/elog_file_port.c",
+      "destination": "src/src/Log/elog_file_port.c",
+      "sha256": "b2afa8a53ded6640cc3f01c67512c25fdd833581403efa0a39b4e86a7f027be6"
+    },
+    {
+      "path": "libfairino/src/src/Log/elog_port.c",
+      "destination": "src/src/Log/elog_port.c",
+      "sha256": "82e0b73cd430acfa7b2ee8cd156aec0f4192078eacca1eb7ff889b9ceef201ce"
+    },
+    {
+      "path": "libfairino/src/src/Log/elog_utils.c",
+      "destination": "src/src/Log/elog_utils.c",
+      "sha256": "937eaf98151cb5fa25f102621802637d71ccadd56028098e3a45978a0707d9d0"
+    },
+    {
+      "path": "libfairino/src/src/Log/logger.cpp",
+      "destination": "src/src/Log/logger.cpp",
+      "sha256": "ca796303eec6830db1916c58d99bd732878da52cc59d45f27613aaca3dd6f5b7"
+    },
+    {
+      "path": "libfairino/src/src/Robot/RobotRealtimeState.cpp",
+      "destination": "src/src/Robot/RobotRealtimeState.cpp",
+      "sha256": "5dc1631d5a66b0a525a5aa91bb956b9448114797c6d381951a9214952e20a5cc"
+    },
+    {
+      "path": "libfairino/src/src/Robot/robot.cpp",
+      "destination": "src/src/Robot/robot.cpp",
+      "sha256": "06c198bfe270e2b16415848863c52ee0a44d2180859a99fb494069a8daa7cae8"
+    },
+    {
+      "path": "libfairino/src/src/Robot/robotDevice.cpp",
+      "destination": "src/src/Robot/robotDevice.cpp",
+      "sha256": "52cc0c3fcee054644996f5a270f8924676831e3a3e38e2a504fba0fb1351094a"
+    },
+    {
+      "path": "libfairino/src/src/Robot/robotIO.cpp",
+      "destination": "src/src/Robot/robotIO.cpp",
+      "sha256": "1f1c4290cc30ed5a3527ec3b2fc180aea5f4405618c55a077fec5a584ff1a584"
+    },
+    {
+      "path": "libfairino/src/src/Robot/robotMotion.cpp",
+      "destination": "src/src/Robot/robotMotion.cpp",
+      "sha256": "13786c0bd291d87841eb3b3663550a138b8e0b2f477b17f9eff2dba3c8bc6f20"
+    },
+    {
+      "path": "libfairino/src/src/XmlRpc/XmlRpcClient.cpp",
+      "destination": "src/src/XmlRpc/XmlRpcClient.cpp",
+      "sha256": "bf3dada9b67559afb63c46334f062554aac969551f01b2d4557c2dec14404362"
+    },
+    {
+      "path": "libfairino/src/src/XmlRpc/XmlRpcDispatch.cpp",
+      "destination": "src/src/XmlRpc/XmlRpcDispatch.cpp",
+      "sha256": "82e3e39a5d6db3b8b92c70d99a1a13dc1cd513954b859332f7927da4e516c456"
+    },
+    {
+      "path": "libfairino/src/src/XmlRpc/XmlRpcServer.cpp",
+      "destination": "src/src/XmlRpc/XmlRpcServer.cpp",
+      "sha256": "6116f8496f9e734d69e0392eb41b66753ccd58efa3f31679e141c493dfa72344"
+    },
+    {
+      "path": "libfairino/src/src/XmlRpc/XmlRpcServerConnection.cpp",
+      "destination": "src/src/XmlRpc/XmlRpcServerConnection.cpp",
+      "sha256": "4a671f4c8775fffc34793d22ea25c41312876e81437f3494914cd6cad36704d2"
+    },
+    {
+      "path": "libfairino/src/src/XmlRpc/XmlRpcServerMethod.cpp",
+      "destination": "src/src/XmlRpc/XmlRpcServerMethod.cpp",
+      "sha256": "e9d75e991b8163b4d41a039628d23688c41b271aa42321e7f0f1a72c2210ba38"
+    },
+    {
+      "path": "libfairino/src/src/XmlRpc/XmlRpcSocket.cpp",
+      "destination": "src/src/XmlRpc/XmlRpcSocket.cpp",
+      "sha256": "e7220b951618ae3ea6f9f679a4dbc1a5e327fd7333a36abd978642c92f93047a"
+    },
+    {
+      "path": "libfairino/src/src/XmlRpc/XmlRpcSource.cpp",
+      "destination": "src/src/XmlRpc/XmlRpcSource.cpp",
+      "sha256": "41b758c24cbcf5d962136c25466c405e5f63c01a1d7c6ad701cdc58c700e74b1"
+    },
+    {
+      "path": "libfairino/src/src/XmlRpc/XmlRpcUtil.cpp",
+      "destination": "src/src/XmlRpc/XmlRpcUtil.cpp",
+      "sha256": "c3a3d2c27af24820f58f7219ca8c95d5b5f821261f2315daf5b679ae7b65d6a9"
+    },
+    {
+      "path": "libfairino/src/src/XmlRpc/XmlRpcValue.cpp",
+      "destination": "src/src/XmlRpc/XmlRpcValue.cpp",
+      "sha256": "e2070e23454954c3fd19350710516a156f4b4cb60dccb0ea3a1adf4820976bb5"
+    }
+  ],
+  "metafarmers_patch_id": "2.3.8-mf-tcp-1",
+  "patched_files": [
+    "include/robot.h",
+    "include/robot_error.h",
+    "src/include/CNDE/FRCNDEClient.h",
+    "src/include/ComClient/FRTcpClient.h",
+    "src/include/ComClient/FRUdpClient.h",
+    "src/src/CNDE/CNDEFrameHandle.cpp",
+    "src/src/CNDE/FRCNDEClient.cpp",
+    "src/src/ComClient/FRTcpClient.cpp",
+    "src/src/ComClient/FRUdpClient.cpp",
+    "src/src/Robot/robot.cpp",
+    "src/include/XmlRpc/XmlRpcClient.h",
+    "src/include/XmlRpc/XmlRpcSocket.h",
+    "src/src/XmlRpc/XmlRpcClient.cpp",
+    "src/src/XmlRpc/XmlRpcDispatch.cpp",
+    "src/src/XmlRpc/XmlRpcSocket.cpp",
+    "src/include/XmlRpc/XmlRpcDispatch.h"
+  ]
+}
